@@ -1,0 +1,3 @@
+// cdp-goto.mjs <targetId> <url> : Page.navigate (no host check; for a fresh about:blank page)
+const [tid,url]=process.argv.slice(2);const list=await (await fetch('http://127.0.0.1:9222/json/list')).json();const t=list.find(x=>x.id===tid);const ws=new WebSocket(t.webSocketDebuggerUrl);let id=0;const w=new Map();await new Promise(r=>ws.onopen=r);ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&w.has(m.id)){w.get(m.id)(m);w.delete(m.id)}};
+const send=(method,params={})=>new Promise(r=>{const i=++id;w.set(i,r);ws.send(JSON.stringify({id:i,method,params}))});const r=await send('Page.navigate',{url});console.log(r.result&&r.result.errorText?'err '+r.result.errorText:'ok');ws.close();process.exit(0)

@@ -1,0 +1,30 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read|Grep|Glob|Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/guard-secrets.sh\"",
+            "timeout": 30,
+            "onFailure": "block",
+            "statusMessage": "secret-file guard: helper agents denied read and write; the lead denied write"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/guard-git.sh\"",
+            "timeout": 30,
+            "onFailure": "block",
+            "statusMessage": "push-rule and merge-route guard"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+# Example CI-host compose: check-merge-provenance.py derives its trusted Woodpecker agents from the
+# WOODPECKER_HOSTNAME lines of this file (scripts/../docker-compose.yml). Replace it with your own.
+services:
+  agent-b:
+    image: woodpeckerci/woodpecker-agent:v3@sha256:9cf65859a977c20b44f27d4a1d69a5d1fcb2dfae21d2f6a08711f2b3cfac4e72
+    environment:
+      WOODPECKER_HOSTNAME: agent-b
+  agent-a:
+    image: woodpeckerci/woodpecker-agent:v3@sha256:9cf65859a977c20b44f27d4a1d69a5d1fcb2dfae21d2f6a08711f2b3cfac4e72
+    environment:
+      WOODPECKER_HOSTNAME: agent-a
+  agent-c:
+    image: woodpeckerci/woodpecker-agent:v3@sha256:9cf65859a977c20b44f27d4a1d69a5d1fcb2dfae21d2f6a08711f2b3cfac4e72
+    environment:
+      WOODPECKER_HOSTNAME: agent-c
