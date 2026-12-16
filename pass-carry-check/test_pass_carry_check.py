@@ -397,7 +397,7 @@ def test_non_ascii_path_is_compared(tmp_path):
 
 
 def test_non_ascii_md_path_is_compared_too(tmp_path):
-    p = "docs/gestión.md"
+    p = "docs/résumé.md"
     differs(tmp_path, {p: fm() + BODY}, {p: fm() + BODY + "a\n"}, {p: fm() + BODY + "b\n"}, path=p)
 
 

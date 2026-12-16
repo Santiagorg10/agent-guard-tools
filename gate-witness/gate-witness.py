@@ -78,9 +78,9 @@ without a hand: root on the ci-host, through sudo. In this order, and any failur
   poll takes no lock and needs none: the rename is atomic, so a poll opens the whole old file or the whole new one,
   and the new one has its owner and mode before it is visible. Steps 2 and 3 run in a child that has DROPPED from
   root to the user who ran sudo (SUDO_UID), with HOME and PATH as its whole environment: root never reads the App key
-  and never parses a network reply. It never removes a line. What it cannot check: who wrote the two review verdicts, so the two parties are
-procedure; and a
-  hand `tee -a` takes no lock, so a hand append made during the milliseconds of a write is lost with the old file.
+  and never parses a network reply. It never removes a line. What it cannot check: who wrote the two review verdicts,
+  so the two parties are procedure; and a hand `tee -a` takes no lock, so a hand append made during the
+  milliseconds of a write is lost with the old file.
 
 PLACEMENT AND READS (section 1c-1). It runs on the CI host from its own checkout of this tool's repository main. Consumer objects are fetched into its own bare caches under CacheDirectory
 (`--filter=blob:none`, refs/heads/main and refs/pull/<n>/head only) with the ci-host's ambient git credential, and read

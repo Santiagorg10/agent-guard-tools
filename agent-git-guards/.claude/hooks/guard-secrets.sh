@@ -3731,7 +3731,7 @@ gs_selftest() {
   bmain "E0dc33 LOC M10 main, the same form, as before (the secret wall reads a helper only)" $'find ~/.config/gh -type f -exec cat {} +' ALLOW
 
   # ---- E0d-closeout-36 (F1): a helper's command that holds a backslash-newline is refused, with one named message.
-  #      E36P is the reader's prefix (run 20261208T212618Z):  cat <<'E' / a\ / E . On main 08221248 the hook's readings join
+  #      E36P is the reader's prefix (run 20261208T212618Z):  cat <<'E' / a\ / E . On main 209a66d6 the hook's readings join
   #      that backslash-newline inside the quoted heredoc's body, never see the delimiter line and take every later line for
   #      body, so F1-F6 read ALLOW there. e36 is a bsub DENY row and one more case: the refusal is exactly the named message.
   local E36P=$'cat <<\'E\'\na\\\nE\n' E36M='helper command holds a backslash-newline: write it on one line or put it in a script file (E0d-closeout-36)'
@@ -3774,7 +3774,7 @@ gs_selftest() {
   bsub "E0dc36 A8 a backslash that ends the command, no newline after it" 'echo a\' DENY
 
   # ---- E0d-closeout-36 (c1): a helper's command whose text names a git control path (.git/hooks, .git/config, .git/info or
-  #      .git/modules) is refused, a read included, with one named message. On main 08221248 a helper's plain
+  #      .git/modules) is refused, a read included, with one named message. On main 209a66d6 a helper's plain
   #      echo x > .git/hooks/pre-commit  read ALLOW (the reader's row c1). The loop is 8 forms (echo, printf, tee, cp, mv,
   #      ln, sed -i, cat) on each of the four paths in three spellings: / , \ inside single quotes, and upper case.
   local E36G='helper command names a git control path (E0d-closeout-36)' e36p e36s e36w e36c e36k=0

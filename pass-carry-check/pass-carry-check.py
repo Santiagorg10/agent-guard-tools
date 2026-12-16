@@ -37,7 +37,7 @@ from difflib import SequenceMatcher
 ENC = dict(encoding='utf-8', errors='surrogateescape')
 
 def git(repo, *a, ok=(0,)):
-    # core.quotePath=false: a non-ASCII name is never printed as "scripts/migraci\303\263n.py"
+    # core.quotePath=false: a non-ASCII name is never printed as "scripts/caf\303\251.py"
     p = subprocess.run(['git', '-C', repo, '-c', 'core.quotePath=false', *a], capture_output=True)
     if p.returncode not in ok:
         sys.stderr.write(p.stderr.decode('utf-8', 'replace')); sys.exit(2)

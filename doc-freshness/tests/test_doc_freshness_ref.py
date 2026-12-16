@@ -109,12 +109,12 @@ def test_ref_with_a_non_ascii_governed_doc_name_is_still_evaluated(fx):
     """ls-tree C-quotes a non-ASCII path unless -z is used; the quoted name failed the family prefix test and the
     doc was dropped (false PASS)."""
     repo, _ = fx
-    name = "docs/02-Domains/Feature-Señal.md"
+    name = "docs/02-Domains/Feature-Résumé.md"
     _pin(repo, name, _git(repo, "rev-list", "--max-parents=0", "HEAD"))
     _git(repo, "add", "-A")
     _git(repo, "commit", "-q", "-m", "a stale non-ASCII governed doc")
     plain = _run(repo, "--check")
-    assert "Feature-Señal.md" in plain.stdout + plain.stderr, "control: --check must name it"
+    assert "Feature-Résumé.md" in plain.stdout + plain.stderr, "control: --check must name it"
     # The ASCII fixture doc is stale too, so rc and REVIEW_REQUIRED alone could come from IT. Only the name proves the
     # non-ASCII doc itself was evaluated.
     p = _run(repo, "--ref", "HEAD")

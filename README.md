@@ -1,4 +1,4 @@
-# agent-estate-tools
+# agent-guard-tools
 
 Guardrails and gates for repositories run by AI coding agents. Each folder is one tool, copied from a
 working estate of several repositories where agents build, review and merge, and scrubbed of that estate's

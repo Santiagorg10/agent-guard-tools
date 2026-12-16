@@ -104,7 +104,7 @@
  * the branch therefore becomes unreachable THE MOMENT THE PR LANDS — deterministically, not
  * occasionally — and this gate is fail-closed, so `main` goes red and STAYS red until a human
  * re-pins. That is not a hypothetical: DOC-FRESH-1's own re-pin commit pointed all seven pilots
- * at `6f9c9eb45c4e`, its own immediate parent on `aud/doc-fresh-1-frescura-fijada`. The rebase
+ * at `6f9c9eb45c4e`, its own immediate parent on `aud/doc-fresh-1-pinned-freshness`. The rebase
  * rewrote that parent to `ad43a181` and the gate failed on every push to `main` for three runs.
  *
  * ⇒ THE RULE: `sha:` MUST name a commit that is ALREADY an ancestor of `origin/main` when you
