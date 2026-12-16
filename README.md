@@ -22,4 +22,4 @@ Names inside the tools (`Mail-App`, `CI-Stack`, `Web-App`, `example-org`, `ci-ho
 placeholders for the source estate's repositories, hosts and paths. Replace them with your own before use;
 each README says where.
 
-No licence has been chosen yet.
+Released under the MIT licence; see LICENSE. Tools adapted from MIT-licensed upstream projects keep their notice in their own folder.
